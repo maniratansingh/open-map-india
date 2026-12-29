@@ -1,7 +1,7 @@
 /**
  * OpenMapIndia embeddable district card — zero dependencies, Shadow DOM.
  *
- *   <script type="module" src="https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@main/sdk/widget.js"></script>
+ *   <script type="module" src="https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/sdk/widget.js"></script>
  *   <openmapindia-district slug="basti"></openmapindia-district>
  *
  * Optional attributes: slug (default "basti"), base-url (default jsDelivr CDN),

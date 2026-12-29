@@ -342,7 +342,7 @@ export function UseItPanel() {
         <Heading level={2} size="title-2">Drop it into any map app</Heading>
         <Text variant="footnote" tone="secondary">
           Browser ESM straight from the GitHub repo via jsDelivr. No key, no build step, no account.
-          Pin <span className="omi-mono">@v2.1.0</span> in production, or leave <span className="omi-mono">@main</span> for the latest snapshot.
+          Snippets pin <span className="omi-mono">@v2.1.0</span> so CDN caching can never surprise you.
         </Text>
         <Card variant="grouped" padding="sm">
           <Stack direction="row" gap={2} align="flex-start">

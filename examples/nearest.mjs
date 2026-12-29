@@ -2,7 +2,7 @@
 // Run: node examples/nearest.mjs
 //
 // In a browser or bundled app you can import straight from jsDelivr:
-//   import { OpenMapIndia } from "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@main/sdk/index.js";
+//   import { OpenMapIndia } from "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/sdk/index.js";
 import { OpenMapIndia } from "../sdk/index.js";
 
 // Defaults to the jsDelivr CDN of the repo; set OMI_BASE_URL to use a local checkout.

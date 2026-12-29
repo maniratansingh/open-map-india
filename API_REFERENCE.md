@@ -3,8 +3,7 @@
 Static, serverless JSON + GeoJSON API, version **2.1.0**, snapshot **2026-12-28** (OSM) + Census 2011 villages.
 Coverage: **Uttar Pradesh, India** (75 districts); 107,477 named settlements; 157.9M people.
 
-- **CDN base:** `https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@main/api/v1`
-  (pin a release: `.../open-map-india@v2.1.0/api/v1`)
+- **CDN base:** `https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/api/v1`
 - **Same-origin base:** `./api/v1`
 - **JSON Schema:** [`schema/`](schema/) — `india`, `state`, `district`, `manifest`, `settlement` contracts
 - **SDK:** `sdk/index.js` (+ `index.d.ts`) · `sdk/python/openmapindia` (typed, `py.typed`) · `sdk/widget.js`

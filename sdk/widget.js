@@ -8,8 +8,9 @@
  * accent (brand colour), no-attribution (hide footer attribution — only if you
  * show "© OpenStreetMap contributors" elsewhere).
  */
+// Pinned to the schema release this widget targets; override with base-url.
 const DEFAULT_BASE =
-  "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@main/api/v1";
+  "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/api/v1";
 
 const fmtInt = (n) => (n == null ? "—" : Number(n).toLocaleString("en-IN"));
 const fmtKm = (v, d = 1) =>

@@ -127,7 +127,7 @@ const SNIPPETS = [
     tag: 'JS',
     gradient: 'blue',
     icon: <IoCodeSlashOutline />,
-    code: `import { OpenMapIndia } from "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@main/sdk/index.js";
+    code: `import { OpenMapIndia } from "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/sdk/index.js";
 
 const omi = new OpenMapIndia();
 
@@ -185,7 +185,7 @@ print(omi.find_nearest_settlement(26.7973, 82.7184))`,
     tag: 'HTTP',
     gradient: 'gray',
     icon: <IoTerminalOutline />,
-    code: `BASE=https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@main/api/v1
+    code: `BASE=https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/api/v1
 
 curl $BASE/india.json
 curl $BASE/districts/uttar_pradesh/basti.json
@@ -436,7 +436,7 @@ export function DataPanel({ manifest }) {
         </Stack>
         <Text variant="footnote" tone="secondary">
           Everything is a plain JSON/GeoJSON file. Prefix the paths below with{' '}
-          <span className="omi-mono break">https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@main/api/v1/</span>{' '}
+          <span className="omi-mono break">https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/api/v1/</span>{' '}
           to use them from any app.
         </Text>
       </Stack>

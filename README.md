@@ -16,9 +16,9 @@ OpenMapIndia gives you the derived layer they don't:
 Snapshot: OSM extract **2026-12-28** + Census 2011 villages · **v2.1.0** · Coverage: **Uttar Pradesh** (75 districts).
 
 ```
-CDN base   https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/api/v1
-SDK (ESM)  https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/sdk/index.js
-Widget     https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/sdk/widget.js
+CDN base   https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.1/api/v1
+SDK (ESM)  https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.1/sdk/index.js
+Widget     https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.1/sdk/widget.js
 ```
 
 [Live atlas, playground & docs](https://maniratansingh.github.io/open-map-india/) · [API reference](API_REFERENCE.md) · [Report](REPORT.md) · [Changelog](CHANGELOG.md) · [ODbL guide](ODBL_GUIDE.md) · [Notice](NOTICE.md)
@@ -70,7 +70,7 @@ Full breakdown, district tables and caveats: [`REPORT.md`](REPORT.md).
 ### 1. Browser / ESM — one import, no build step
 
 ```js
-import { OpenMapIndia } from "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/sdk/index.js";
+import { OpenMapIndia } from "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.1/sdk/index.js";
 
 const omi = new OpenMapIndia(); // reads from the jsDelivr mirror of this GitHub repo
 
@@ -92,7 +92,7 @@ const boundaries = await omi.getDistrictsGeoJSON();               // MapLibre / 
 const freshness = await omi.getFreshness();                       // { snapshot, version, ageDays }
 ```
 
-Pin a release (`@v2.1.0`) in production; `@main` tracks the latest snapshot.
+Pin a release (`@v2.1.1`) in production; `@main` tracks the latest snapshot.
 
 ### 2. Install as a package (from GitHub)
 
@@ -121,7 +121,7 @@ print(omi.get_freshness())
 ### 3. REST / curl — no SDK at all
 
 ```bash
-BASE=https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/api/v1
+BASE=https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.1/api/v1
 
 curl $BASE/india.json
 curl $BASE/districts/uttar_pradesh/basti.json
@@ -132,7 +132,7 @@ curl $BASE/states/uttar_pradesh/settlements.json
 ### 4. Embed a live district card (two lines)
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/sdk/widget.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.1/sdk/widget.js"></script>
 <openmapindia-district slug="basti"></openmapindia-district>
 ```
 

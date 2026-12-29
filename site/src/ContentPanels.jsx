@@ -127,7 +127,7 @@ const SNIPPETS = [
     tag: 'JS',
     gradient: 'blue',
     icon: <IoCodeSlashOutline />,
-    code: `import { OpenMapIndia } from "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/sdk/index.js";
+    code: `import { OpenMapIndia } from "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.1/sdk/index.js";
 
 const omi = new OpenMapIndia();
 
@@ -185,7 +185,7 @@ print(omi.find_nearest_settlement(26.7973, 82.7184))`,
     tag: 'HTTP',
     gradient: 'gray',
     icon: <IoTerminalOutline />,
-    code: `BASE=https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/api/v1
+    code: `BASE=https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.1/api/v1
 
 curl $BASE/india.json
 curl $BASE/districts/uttar_pradesh/basti.json
@@ -342,7 +342,7 @@ export function UseItPanel() {
         <Heading level={2} size="title-2">Drop it into any map app</Heading>
         <Text variant="footnote" tone="secondary">
           Browser ESM straight from the GitHub repo via jsDelivr. No key, no build step, no account.
-          Snippets pin <span className="omi-mono">@v2.1.0</span> so CDN caching can never surprise you.
+          Snippets pin <span className="omi-mono">@v2.1.1</span> so CDN caching can never surprise you.
         </Text>
         <Card variant="grouped" padding="sm">
           <Stack direction="row" gap={2} align="flex-start">
@@ -436,7 +436,7 @@ export function DataPanel({ manifest }) {
         </Stack>
         <Text variant="footnote" tone="secondary">
           Everything is a plain JSON/GeoJSON file. Prefix the paths below with{' '}
-          <span className="omi-mono break">https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.0/api/v1/</span>{' '}
+          <span className="omi-mono break">https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@v2.1.1/api/v1/</span>{' '}
           to use them from any app.
         </Text>
       </Stack>

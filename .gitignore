@@ -1,0 +1,34 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Raw OSM / intermediate pipeline data (never commit)
+india_tiles/
+data/
+*.osm.pbf
+*.mbtiles
+*.tar.gz
+*.jsonl.gz
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Node
+node_modules/
+site/node_modules/
+site/dist/
+.ui-cache/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Release artifacts
+dist/

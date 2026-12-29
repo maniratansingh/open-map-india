@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openmapindia"
+version = "2.1.0"
+description = "Open rural access data for India — starting with Uttar Pradesh. Zero-dependency client for the OpenMapIndia static API."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Mani Ratan Singh", url = "https://mrps.in" }]
+keywords = ["openstreetmap", "india", "uttar-pradesh", "gis", "geojson", "open-data"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Intended Audience :: Developers",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/maniratansingh/open-map-india"
+Repository = "https://github.com/maniratansingh/open-map-india"
+Issues = "https://github.com/maniratansingh/open-map-india/issues"
+
+[tool.setuptools]
+package-dir = { "" = "sdk/python" }
+packages = ["openmapindia"]
+
+[tool.setuptools.package-data]
+openmapindia = ["py.typed"]

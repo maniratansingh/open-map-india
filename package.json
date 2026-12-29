@@ -1,0 +1,52 @@
+{
+  "name": "openmapindia",
+  "version": "2.1.0",
+  "description": "Open rural access data for India \u2014 starting with Uttar Pradesh. Zero-dependency client for the OpenMapIndia static API.",
+  "type": "module",
+  "main": "sdk/index.js",
+  "module": "sdk/index.js",
+  "types": "sdk/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./sdk/index.d.ts",
+      "import": "./sdk/index.js",
+      "default": "./sdk/index.js"
+    }
+  },
+  "files": [
+    "sdk/index.js",
+    "sdk/index.d.ts",
+    "sdk/widget.js",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "sideEffects": false,
+  "license": "MIT",
+  "author": "Mani Ratan Singh (https://mrps.in)",
+  "homepage": "https://github.com/maniratansingh/open-map-india",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maniratansingh/open-map-india.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maniratansingh/open-map-india/issues"
+  },
+  "keywords": [
+    "openstreetmap",
+    "india",
+    "uttar-pradesh",
+    "gis",
+    "geojson",
+    "open-data",
+    "gazetteer",
+    "maplibre",
+    "leaflet"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node scripts/smoke-test.mjs"
+  }
+}

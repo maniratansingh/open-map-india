@@ -1,0 +1,7 @@
+# Pipeline + validation dependencies (the SDKs themselves have zero dependencies)
+osmium==4.4.0
+shapely==2.2.0
+scipy==1.18.1
+numpy==2.6.0
+duckdb==2.0.1
+jsonschema>=4.20

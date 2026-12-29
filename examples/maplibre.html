@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenMapIndia — MapLibre example (Uttar Pradesh)</title>
+  <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    body { margin: 0; }
+    #map { position: absolute; inset: 0; }
+    .panel { position: absolute; top: 12px; left: 12px; z-index: 2; background: #fff; padding: 10px 14px;
+             font: 13px/1.4 system-ui, sans-serif; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,.15); max-width: 260px; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="panel">
+    <strong>Uttar Pradesh — district health access</strong><br />
+    Fill = median straight-line distance to nearest mapped health facility (km). Click a district.
+  </div>
+  <script>
+    const API = "https://cdn.jsdelivr.net/gh/maniratansingh/open-map-india@main/api/v1";
+
+    const map = new maplibregl.Map({
+      container: "map",
+      style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+      center: [80.9, 26.8],
+      zoom: 6.2
+    });
+    map.addControl(new maplibregl.NavigationControl(), "bottom-right");
+
+    map.on("load", async () => {
+      const districts = await (await fetch(`${API}/geo/uttar_pradesh_districts.geojson`)).json();
+      map.addSource("districts", { type: "geojson", data: districts });
+      map.addLayer({
+        id: "district-fill",
+        type: "fill",
+        source: "districts",
+        paint: {
+          "fill-color": ["interpolate", ["linear"], ["get", "median_health_km"], 0, "#fef3c7", 5, "#fb923c", 12, "#b91c1c"],
+          "fill-opacity": 0.55
+        }
+      });
+      map.addLayer({ id: "district-line", type: "line", source: "districts", paint: { "line-color": "#7c2d12", "line-width": 0.8 } });
+
+      map.on("click", "district-fill", (e) => {
+        const p = e.features[0].properties;
+        new maplibregl.Popup()
+          .setLngLat(e.lngLat)
+          .setHTML(`<strong>${p.name}</strong><br/>${p.settlements} settlements<br/>Median health distance: ${p.median_health_km} km<br/>Within 5 km: ${p.pct_within_5km_health}%`)
+          .addTo(map);
+      });
+      map.on("mouseenter", "district-fill", () => (map.getCanvas().style.cursor = "pointer"));
+      map.on("mouseleave", "district-fill", () => (map.getCanvas().style.cursor = ""));
+    });
+  </script>
+</body>
+</html>

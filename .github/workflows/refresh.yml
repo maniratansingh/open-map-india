@@ -1,0 +1,58 @@
+name: refresh-dataset
+
+on:
+  schedule:
+    - cron: "0 3 1 * *" # monthly, 03:00 UTC on the 1st
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install pipeline dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Refresh dataset from Geofabrik + Census 2011
+        run: ./scripts/run_pipeline.sh
+
+      - name: Rebuild frontend
+        run: |
+          cd site
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Open or update refresh PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "No dataset changes — nothing to do."
+            exit 0
+          fi
+          branch="automated/dataset-refresh"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "chore(data): automated dataset refresh ($(date -u +%F))"
+          git push -f origin "$branch"
+          if ! gh pr list --head "$branch" --json number --jq '.[0].number' | grep -q .; then
+            gh pr create --head "$branch" --base main \
+              --title "Automated dataset refresh $(date -u +%F)" \
+              --body "Scheduled OSM + Census refresh pipeline output. Review REPORT.md and schema validation before merging."
+          fi

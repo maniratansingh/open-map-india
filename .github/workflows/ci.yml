@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install validation dependency (JSON Schema)
+        run: pip install "jsonschema>=4.20"
+
+      - name: Validate static API integrity, counts, size budgets & schemas
+        run: python scripts/validate.py
+
+      - name: Python SDK smoke test
+        run: python scripts/smoke_test.py
+
+      - name: JavaScript SDK smoke test
+        run: node scripts/smoke-test.mjs
+
+      - name: Build frontend (May UI + MapLibre) and check committed output matches
+        run: |
+          cd site
+          npm ci --no-audit --no-fund
+          npm run build
+          cd ..
+          git diff --exit-code -- index.html ui

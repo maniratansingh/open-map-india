@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maniratansingh/open-map-india/schema/state.schema.json",
+  "title": "OpenMapIndia state dossier",
+  "type": "object",
+  "required": ["project", "version", "snapshot", "state", "state_slug", "settlement_count", "named_settlement_count", "population", "analytics", "districts", "rankings"],
+  "properties": {
+    "project": { "const": "OpenMapIndia" },
+    "version": { "type": "string" },
+    "snapshot": { "type": "string" },
+    "state": { "type": "string" },
+    "state_slug": { "type": "string" },
+    "settlement_count": { "type": "integer" },
+    "named_settlement_count": { "type": "integer" },
+    "census_village_count": { "type": "integer" },
+    "population": { "type": "integer" },
+    "analytics": { "type": "object" },
+    "districts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "slug", "lgd_code", "settlements", "population", "health", "health_road", "roads", "population_weighted"],
+        "properties": {
+          "name": { "type": "string" },
+          "slug": { "type": "string" },
+          "lgd_code": { "type": "string" },
+          "settlements": { "type": "integer" },
+          "population": { "type": "integer" },
+          "health": { "type": "object" },
+          "health_road": { "type": "object" },
+          "roads": { "type": "object" },
+          "population_weighted": { "type": "object" }
+        }
+      }
+    },
+    "rankings": {
+      "type": "object",
+      "required": ["most_isolated_districts", "best_served_districts"],
+      "properties": {
+        "most_isolated_districts": { "type": "array" },
+        "best_served_districts": { "type": "array" }
+      }
+    }
+  }
+}

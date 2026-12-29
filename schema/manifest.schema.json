@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maniratansingh/open-map-india/schema/manifest.schema.json",
+  "title": "OpenMapIndia manifest",
+  "type": "object",
+  "required": ["project", "version", "snapshot", "coverage", "counts", "files"],
+  "properties": {
+    "project": { "const": "OpenMapIndia" },
+    "version": { "type": "string" },
+    "snapshot": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "generated_at": { "type": "string" },
+    "coverage": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "counts": {
+      "type": "object",
+      "required": ["districts", "settlements", "named_settlements", "population", "health_facilities", "arterial_road_ways"],
+      "properties": {
+        "states": { "type": "integer" },
+        "districts": { "type": "integer" },
+        "settlements": { "type": "integer" },
+        "named_settlements": { "type": "integer" },
+        "census_villages": { "type": "integer" },
+        "osm_places": { "type": "integer" },
+        "population": { "type": "integer" },
+        "health_facilities": { "type": "integer" },
+        "arterial_road_ways": { "type": "integer" }
+      }
+    },
+    "license": { "type": "object" },
+    "files": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maniratansingh/open-map-india/schema/district.schema.json",
+  "title": "OpenMapIndia district package",
+  "type": "object",
+  "required": ["project", "version", "snapshot", "state", "state_slug", "district", "district_slug", "lgd_code", "centroid", "bbox", "settlement_count", "named_settlement_count", "census_village_count", "population", "health_facility_count", "analytics", "health_facilities", "settlements"],
+  "properties": {
+    "project": { "const": "OpenMapIndia" },
+    "version": { "type": "string" },
+    "snapshot": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "state": { "type": "string" },
+    "state_slug": { "type": "string" },
+    "district": { "type": "string" },
+    "district_slug": { "type": "string" },
+    "lgd_code": { "type": "string" },
+    "centroid": { "$ref": "#/$defs/latlon" },
+    "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "settlement_count": { "type": "integer", "minimum": 1 },
+    "named_settlement_count": { "type": "integer", "minimum": 1 },
+    "census_village_count": { "type": "integer", "minimum": 0 },
+    "population": { "type": "integer", "minimum": 0 },
+    "health_facility_count": { "type": "integer", "minimum": 0 },
+    "analytics": { "$ref": "#/$defs/analytics" },
+    "health_facilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["osm", "name", "type", "coords"],
+        "properties": {
+          "osm": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "enum": ["hospital", "clinic", "doctor", "health_post", "health_centre", "health_facility"] },
+          "coords": { "$ref": "#/$defs/latlon" }
+        }
+      }
+    },
+    "settlements": { "type": "array", "items": { "$ref": "#/$defs/settlement" } }
+  },
+  "$defs": {
+    "latlon": { "type": "array", "prefixItems": [{ "type": "number", "minimum": -90, "maximum": 90 }, { "type": "number", "minimum": -180, "maximum": 180 }], "minItems": 2, "maxItems": 2 },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "avg_km": { "type": ["number", "null"] },
+        "median_km": { "type": ["number", "null"] },
+        "p95_km": { "type": ["number", "null"] },
+        "pct_within_2km": { "type": ["number", "null"] },
+        "pct_within_5km": { "type": ["number", "null"] },
+        "pct_within_10km": { "type": ["number", "null"] },
+        "beyond_5km": { "type": "integer" },
+        "beyond_10km": { "type": "integer" }
+      }
+    },
+    "analytics": {
+      "type": "object",
+      "required": ["settlements", "health", "health_road", "roads", "population_total", "population_weighted"],
+      "properties": {
+        "settlements": { "type": "integer", "minimum": 1 },
+        "health": { "$ref": "#/$defs/stats" },
+        "health_road": { "type": "object", "required": ["settlements", "median_km", "pct_within_5km", "beyond_5km"] },
+        "roads": { "$ref": "#/$defs/stats" },
+        "population_total": { "type": "integer", "minimum": 0 },
+        "population_weighted": {
+          "type": "object",
+          "required": ["health", "health_road", "road"],
+          "properties": {
+            "health": { "type": ["object", "null"] },
+            "health_road": { "type": ["object", "null"] },
+            "road": { "type": ["object", "null"] }
+          }
+        }
+      }
+    },
+    "settlement": {
+      "type": "object",
+      "required": ["id", "name", "type", "source", "coords", "population", "subdistrict", "nearest_health", "nearest_road"],
+      "properties": {
+        "id": { "type": ["string", "integer"] },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["city", "town", "village", "hamlet", "isolated_dwelling"] },
+        "source": { "enum": ["census2011", "osm"] },
+        "coords": { "$ref": "#/$defs/latlon" },
+        "population": { "type": ["integer", "null"], "minimum": 0 },
+        "subdistrict": { "type": ["string", "null"] },
+        "nearest_health": {
+          "type": "object",
+          "required": ["name", "type", "distance_m", "road_distance_m", "coords"],
+          "properties": {
+            "name": { "type": "string" },
+            "type": { "type": "string" },
+            "distance_m": { "type": "integer", "minimum": 0 },
+            "road_distance_m": { "type": ["integer", "null"], "minimum": 0 },
+            "coords": { "$ref": "#/$defs/latlon" }
+          }
+        },
+        "nearest_road": {
+          "type": "object",
+          "required": ["ref", "grade", "distance_m", "coords"],
+          "properties": {
+            "ref": { "type": "string" },
+            "grade": { "enum": ["motorway", "trunk", "primary", "secondary"] },
+            "distance_m": { "type": "integer", "minimum": 0 },
+            "coords": { "$ref": "#/$defs/latlon" }
+          }
+        }
+      }
+    }
+  }
+}
